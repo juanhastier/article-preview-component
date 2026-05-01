@@ -1,0 +1,232 @@
+/* ===== RESET ===== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== VARIABLES ===== */
+:root {
+  /* Colors */
+  --very-dark-grayish-blue: hsl(217, 19%, 35%);
+  --desaturated-dark-blue: hsl(214, 17%, 51%);
+  --grayish-blue: hsl(212, 23%, 69%);
+  --light-grayish-blue: hsl(210, 46%, 95%);
+
+  /* Typography */
+  --fs-base: 0.8125rem;     /* 13px */
+  --fs-title: clamp(1rem, 2vw, 1.25rem); /* 16px → 20px */
+
+  /* Spacing */
+  --space-md: 1.25rem;
+  --space-lg: 1.875rem;
+  --space-xl: 2.5rem;
+
+  /* Layout */
+  --avatar-size: 2.5rem;
+  --button-size: 1.875rem;
+  --border-radius-card: 0.625rem;
+  --border-radius-button: 50%;
+}
+
+/* ===== BASE ===== */
+html {
+  font-family: "Manrope", sans-serif;
+  font-size: 16px;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: var(--light-grayish-blue);
+  font-size: var(--fs-base);
+  line-height: 1.5;
+}
+
+h1 {
+  margin-bottom: 0.8125rem;
+  color: var(--very-dark-grayish-blue);
+  font-weight: 700;
+  font-size: var(--fs-title);
+}
+
+p {
+  color: var(--desaturated-dark-blue);
+  font-size: 0.8375rem;
+}
+
+strong {
+  color: var(--very-dark-grayish-blue);
+}
+
+time {
+  color: var(--desaturated-dark-blue);
+}
+
+ul {
+  list-style: none;
+}
+
+main {
+  padding: 1.5625rem;
+}
+
+/* ===== COMPONENTES ===== */
+.article {
+  display: grid;
+  max-width: 31.25rem; /* 500px */
+  overflow: hidden;
+  background-color: white;
+  border-radius: var(--border-radius-card);
+}
+
+.article__image {
+  display: block;
+  width: 100%;
+  height: 12.5rem; /* 200px */
+  object-fit: cover;
+  object-position: center -1rem;
+}
+
+.article__content {
+  padding: 2.1875rem var(--space-lg) var(--space-md);
+}
+
+/* ===== FOOTER ===== */
+.article__footer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+}
+
+.author__avatar {
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  border-radius: 50%;
+}
+
+.author__info {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== SHARE BUTTON ===== */
+.share-button {
+  position: relative;
+  z-index: 100;
+  width: var(--button-size);
+  height: var(--button-size);
+  margin-right: var(--space-lg);
+  border: none;
+  background-color: var(--light-grayish-blue);
+  color: var(--desaturated-dark-blue);
+  border-radius: var(--border-radius-button);
+  cursor: pointer;
+  transition: color 0.3s, background-color 0.3s;
+}
+
+.article__interchange.show + button {
+  color: var(--light-grayish-blue);
+  background-color: var(--desaturated-dark-blue);
+}
+
+/* ===== SHARE PANEL ===== */
+.share-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  background-color: var(--very-dark-grayish-blue);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(100%);
+  transition: transform 0.3s, visibility 0.3s, opacity 0.3s;
+  z-index: 10;
+}
+
+.article__interchange.show .share-panel {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.share-panel__label {
+  color: var(--light-grayish-blue);
+  letter-spacing: 5px;
+  text-transform: uppercase;
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.social-links img {
+  display: block;
+}
+
+/* ===== DESKTOP ===== */
+@media screen and (min-width: 768px) {
+  .article {
+    grid-template-columns: 1.3fr 2fr;
+    max-width: 45.625rem; /* 730px */
+    overflow: visible;
+  }
+
+  .article__image {
+    grid-row: span 2;
+    height: 100%;
+    border-radius: var(--border-radius-card) 0 0 var(--border-radius-card);
+    object-position: left center;
+  }
+
+  .article__content {
+    padding: var(--space-lg) var(--space-xl) 0;
+  }
+
+  .article__footer {
+    padding: var(--space-md) var(--space-xl) var(--space-lg);
+  }
+
+  .author,
+  .share-panel {
+    padding: 0;
+  }
+
+  .share-panel {
+    inset: -3.875rem -4.875rem auto auto;
+    width: auto;
+    padding: var(--space-md) var(--space-xl);
+    border-radius: var(--border-radius-card);
+  }
+
+  .share-panel::after {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+    width: 1.25rem;
+    height: 1.25rem;
+    background-color: var(--very-dark-grayish-blue);
+    content: "";
+    display: block;
+  }
+
+  .share-button {
+    position: static;
+    margin-right: 0;
+  }
+}

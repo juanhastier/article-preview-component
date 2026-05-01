@@ -36,7 +36,7 @@ Users should be able to:
 ### Links
 
 - Solution URL: [GitHub](https://github.com/juanhastier/article-preview-component)
-- Live Site URL: [Digitalbank landing page](https://juanhastier.github.io/article-preview-component)
+- Live Site URL: [Article preview component](https://juanhastier.github.io/article-preview-component)
 
 ## My process
 
